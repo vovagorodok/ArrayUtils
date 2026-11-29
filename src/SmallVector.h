@@ -32,6 +32,8 @@ class SmallVector {
     constexpr auto operator[](std::size_t pos) const { return _arr[pos]; }
     constexpr auto front() { return _arr.front(); }
     constexpr auto front() const { return _arr.front(); }
+    constexpr auto back() { return _arr[_size - 1]; }
+    constexpr auto back() const { return _arr[_size - 1]; }
     constexpr void clear() {
         if constexpr (std::is_trivially_destructible_v<T>) {
             clearFast();
