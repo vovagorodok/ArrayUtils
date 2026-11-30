@@ -26,31 +26,31 @@ constexpr auto makePairArray(std::initializer_list<std::pair<Key, Value>> list) 
 }
 
 template <typename Key, typename Value, std::size_t N>
-constexpr auto find(PairArray<Key, Value, N>& arr, const Key& key) {
+constexpr decltype(auto) find(PairArray<Key, Value, N>& arr, const Key& key) {
     return std::find_if(arr.begin(), arr.end(), [&key](const auto& pair) { return pair.first == key; });
 }
 
 template <typename Key, typename Value, std::size_t N>
-constexpr auto find(const PairArray<Key, Value, N>& arr, const Key& key) {
+constexpr decltype(auto) find(const PairArray<Key, Value, N>& arr, const Key& key) {
     return std::find_if(arr.begin(), arr.end(), [&key](const auto& pair) { return pair.first == key; });
 }
 
 template <typename Key, typename Value, std::size_t N>
-constexpr auto findByKey(PairArray<Key, Value, N>& arr, const Key& key) {
+constexpr decltype(auto) findByKey(PairArray<Key, Value, N>& arr, const Key& key) {
     return std::find_if(arr.begin(), arr.end(), [&key](const auto& pair) { return pair.first == key; });
 }
 
 template <typename Key, typename Value, std::size_t N>
-constexpr auto findByKey(const PairArray<Key, Value, N>& arr, const Key& key) {
+constexpr decltype(auto) findByKey(const PairArray<Key, Value, N>& arr, const Key& key) {
     return std::find_if(arr.begin(), arr.end(), [&key](const auto& pair) { return pair.first == key; });
 }
 
 template <typename Key, typename Value, std::size_t N>
-constexpr auto findByValue(PairArray<Key, Value, N>& arr, const Value& value) {
+constexpr decltype(auto) findByValue(PairArray<Key, Value, N>& arr, const Value& value) {
     return std::find_if(arr.begin(), arr.end(), [&value](const auto& pair) { return pair.second == value; });
 }
 
 template <typename Key, typename Value, std::size_t N>
-constexpr auto findByValue(const PairArray<Key, Value, N>& arr, const Value& value) {
+constexpr decltype(auto) findByValue(const PairArray<Key, Value, N>& arr, const Value& value) {
     return std::find_if(arr.begin(), arr.end(), [&value](const auto& pair) { return pair.second == value; });
 }

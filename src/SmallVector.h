@@ -15,25 +15,29 @@ class SmallVector {
         static_assert(sizeof...(args) <= N);
         ((_arr[_size++] = T(std::forward<OtherT>(args))), ...);
     }
+
     constexpr std::size_t capacity() const { return N; }
     constexpr std::size_t available() const { return N - _size; }
     constexpr std::size_t size() const { return _size; }
     constexpr bool empty() const { return !_size; }
     constexpr bool full() const { return _size >= N; }
-    constexpr auto begin() { return _arr.begin(); }
-    constexpr auto begin() const { return _arr.begin(); }
-    constexpr auto cbegin() const { return _arr.cbegin(); }
-    constexpr auto end() { return _arr.begin() + _size; }
-    constexpr auto end() const { return _arr.begin() + _size; }
-    constexpr auto cend() const { return _arr.cbegin() + _size; }
-    constexpr auto at(std::size_t pos) { return _arr.at(pos); }
-    constexpr auto at(std::size_t pos) const { return _arr.at(pos); }
-    constexpr auto operator[](std::size_t pos) { return _arr[pos]; }
-    constexpr auto operator[](std::size_t pos) const { return _arr[pos]; }
-    constexpr auto front() { return _arr.front(); }
-    constexpr auto front() const { return _arr.front(); }
-    constexpr auto back() { return _arr[_size - 1]; }
-    constexpr auto back() const { return _arr[_size - 1]; }
+
+    constexpr decltype(auto) begin() { return _arr.begin(); }
+    constexpr decltype(auto) begin() const { return _arr.begin(); }
+    constexpr decltype(auto) cbegin() const { return _arr.cbegin(); }
+    constexpr decltype(auto) end() { return _arr.begin() + _size; }
+    constexpr decltype(auto) end() const { return _arr.begin() + _size; }
+    constexpr decltype(auto) cend() const { return _arr.cbegin() + _size; }
+
+    constexpr T& at(std::size_t pos) { return _arr.at(pos); }
+    constexpr const T& at(std::size_t pos) const { return _arr.at(pos); }
+    constexpr T& operator[](std::size_t pos) { return _arr[pos]; }
+    constexpr const T& operator[](std::size_t pos) const { return _arr[pos]; }
+    constexpr T& front() { return _arr.front(); }
+    constexpr const T& front() const { return _arr.front(); }
+    constexpr T& back() { return _arr[_size - 1]; }
+    constexpr const T& back() const { return _arr[_size - 1]; }
+
     constexpr void clear() {
         if constexpr (std::is_trivially_destructible_v<T>) {
             clearFast();

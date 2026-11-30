@@ -10,11 +10,13 @@ class SmallQueue {
         _head(),
         _tail(),
         _size() {}
+
     constexpr std::size_t capacity() const { return N; }
     constexpr std::size_t available() const { return N - _size; }
     constexpr std::size_t size() const { return _size; }
     constexpr bool empty() const { return !_size; }
     constexpr bool full() const { return _size >= N; }
+
     constexpr void clear() {
         if constexpr (std::is_trivially_destructible_v<T>) {
             clearFast();
@@ -57,21 +59,21 @@ class SmallQueue {
         incrementSize();
         return true;
     }
-    constexpr auto pop() {
+    constexpr decltype(auto) pop() {
         if constexpr (std::is_trivially_destructible_v<T>) {
             return popFast();
         } else {
             return popSafe();
         }
     }
-    constexpr auto popFast() {
+    constexpr decltype(auto) popFast() {
         auto head = _head;
         if (!empty()) {
             decrementSize();
         }
         return _arr[head];
     }
-    constexpr auto popSafe() {
+    constexpr decltype(auto) popSafe() {
         auto value = std::move(_arr[_head]);
         if (!empty()) {
             _arr[_head] = T{};

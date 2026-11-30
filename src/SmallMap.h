@@ -16,26 +16,27 @@ class SmallMap {
         std::copy(list.begin(), list.end(), _arr.begin());
     }
     constexpr std::size_t size() const { return N; }
-    constexpr auto begin() const { return _arr.begin(); }
-    constexpr auto cbegin() const { return _arr.cbegin(); }
-    constexpr auto end() const { return _arr.end(); }
-    constexpr auto cend() const { return _arr.cend(); }
-    constexpr auto find(const Key& key) {
+    constexpr decltype(auto) begin() const { return _arr.begin(); }
+    constexpr decltype(auto) cbegin() const { return _arr.cbegin(); }
+    constexpr decltype(auto) end() const { return _arr.end(); }
+    constexpr decltype(auto) cend() const { return _arr.cend(); }
+
+    constexpr decltype(auto) find(const Key& key) {
         return std::find_if(_arr.begin(), _arr.end(), [&key](const auto& pair) { return pair.first == key; });
     }
-    constexpr auto find(const Key& key) const {
+    constexpr decltype(auto) find(const Key& key) const {
         return std::find_if(_arr.begin(), _arr.end(), [&key](const auto& pair) { return pair.first == key; });
     }
-    constexpr auto findByKey(const Key& key) {
+    constexpr decltype(auto) findByKey(const Key& key) {
         return std::find_if(_arr.begin(), _arr.end(), [&key](const auto& pair) { return pair.first == key; });
     }
-    constexpr auto findByKey(const Key& key) const {
+    constexpr decltype(auto) findByKey(const Key& key) const {
         return std::find_if(_arr.begin(), _arr.end(), [&key](const auto& pair) { return pair.first == key; });
     }
-    constexpr auto findByValue(const Value& value) {
+    constexpr decltype(auto) findByValue(const Value& value) {
         return std::find_if(_arr.begin(), _arr.end(), [&value](const auto& pair) { return pair.second == value; });
     }
-    constexpr auto findByValue(const Value& value) const {
+    constexpr decltype(auto) findByValue(const Value& value) const {
         return std::find_if(_arr.begin(), _arr.end(), [&value](const auto& pair) { return pair.second == value; });
     }
     constexpr std::optional<Value> findValueByKey(const Key& key) const {
