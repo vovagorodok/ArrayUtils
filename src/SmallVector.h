@@ -96,7 +96,7 @@ class SmallVector {
         if (_size != other._size) {
             return false;
         }
-        for (size_t pos = 0; pos < other.count; pos++) {
+        for (size_t pos = 0; pos < other._size; pos++) {
             if (_arr[pos] != other._arr[pos]) {
                 return false;
             }
